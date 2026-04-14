@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Roadmap — Trilha Completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07080d;
+  --surface: #0d0f1a;
+  --border: #1c1f35;
+  --border2: #252840;
+  --p1: #5b8def;
+  --p2: #3dffc0;
+  --p3: #ff6b6b;
+  --p4: #ffd166;
+  --p5: #c77dff;
+  --p6: #ff9f1c;
+  --text: #dde1f5;
+  --muted: #4a4f72;
+  --muted2: #6b718f;
+  --done-bg: #0d1a14;
+  --done-border: #1a3528;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); }
+
+/* ── LAYOUT ── */
+.app { display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 240px; min-width: 240px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky; top: 0; height: 100vh;
+  overflow-y: auto;
+  display: flex; flex-direction: column;
+  z-index: 100;
+}
+.sidebar-logo { padding: 24px 20px 16px; border-bottom: 1px solid var(--border); }
+.sidebar-logo .logo-tag { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--p2); margin-bottom: 5px; }
+.sidebar-logo h2 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; }
+
+/* Tabs in sidebar */
+.sidebar-tabs { display: flex; border-bottom: 1px solid var(--border); }
+.sidebar-tab {
+  flex: 1; padding: 10px 0; font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; text-align: center; cursor: pointer;
+  color: var(--muted2); border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.sidebar-tab.active { color: var(--p2); border-bottom-color: var(--p2); }
+
+.progress-wrap { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.progress-label { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted2); margin-bottom: 7px; }
+.progress-bar { height: 3px; background: var(--border2); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--p1), var(--p2)); transition: width 0.5s ease; }
+
+.sidebar-nav { padding: 10px 0; flex: 1; }
+.nav-phase {
+  padding: 6px 20px; cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  transition: background 0.15s;
+}
+.nav-phase:hover { background: rgba(255,255,255,0.03); }
+.nav-phase.active { background: rgba(91,141,239,0.08); }
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--border2); transition: background 0.3s; }
+.nav-phase.active .nav-dot, .nav-phase.done .nav-dot { background: var(--p2); }
+.nav-phase-name { font-size: 10px; color: var(--muted2); flex: 1; line-height: 1.4; transition: color 0.2s; }
+.nav-phase.active .nav-phase-name { color: var(--text); }
+.nav-phase.done .nav-phase-name { color: var(--muted); text-decoration: line-through; }
+.nav-phase-num { font-size: 9px; color: var(--muted); flex-shrink: 0; }
+
+/* ── MAIN ── */
+.main { flex: 1; min-width: 0; }
+
+/* ── VIEW TABS ── */
+.view-tabs {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  background: var(--surface);
+  position: sticky; top: 0; z-index: 50;
+}
+.view-tab {
+  padding: 14px 20px; font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; cursor: pointer;
+  color: var(--muted2); border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.view-tab.active { color: var(--p2); border-bottom-color: var(--p2); }
+
+/* ── TRAIL VIEW ── */
+.trail-view { padding: 40px 48px 80px; max-width: 860px; display: none; }
+.trail-view.visible { display: block; }
+
+/* ── RESOURCES VIEW ── */
+.resources-view { padding: 40px 48px 80px; display: none; }
+.resources-view.visible { display: block; }
+
+/* ── TOPBAR ── */
+.topbar { margin-bottom: 40px; }
+.topbar-tag { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--p1); margin-bottom: 8px; }
+.topbar h1 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3.5vw, 42px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.topbar h1 em { font-style: normal; color: var(--p2); }
+.topbar-sub { margin-top: 10px; font-size: 12px; color: var(--muted2); line-height: 1.7; max-width: 540px; }
+
+/* ── PROJECT BOX ── */
+.project-box {
+  background: linear-gradient(135deg, #0a0f1e, #0f1426);
+  border: 1px solid var(--p1); padding: 24px 28px;
+  margin-bottom: 40px; position: relative; overflow: hidden;
+}
+.project-box::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(91,141,239,0.12), transparent 70%);
+  pointer-events: none;
+}
+.project-box-tag { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--p1); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.project-box-tag::after { content: ''; flex: 1; height: 1px; background: var(--border2); }
+.project-box h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.project-box .project-desc { font-size: 12px; color: var(--muted2); line-height: 1.7; margin-bottom: 18px; }
+.req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.req-item { background: rgba(255,255,255,0.03); border: 1px solid var(--border2); padding: 7px 12px; font-size: 11px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.req-item .req-icon { color: var(--p2); flex-shrink: 0; font-size: 10px; margin-top: 1px; }
+.req-stack { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.stack-tag { font-size: 10px; padding: 3px 10px; border: 1px solid var(--border2); color: var(--muted2); }
+
+/* ── PHASE ── */
+.phase-section { margin-bottom: 36px; }
+.phase-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 16px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.phase-num-badge { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; flex-shrink: 0; color: var(--bg); }
+.phase-header-text { flex: 1; }
+.phase-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+.phase-meta { font-size: 10px; color: var(--muted); margin-top: 2px; letter-spacing: 0.05em; }
+.phase-progress-text { font-size: 10px; color: var(--muted2); }
+.phase-toggle { font-size: 13px; color: var(--muted); transition: transform 0.3s; }
+.phase-section.collapsed .phase-toggle { transform: rotate(-90deg); }
+.phase-body { overflow: hidden; transition: max-height 0.4s ease; }
+.phase-section.collapsed .phase-body { max-height: 0 !important; }
+
+/* ── WEEK ── */
+.week-block { margin-bottom: 14px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; transition: border-color 0.2s; }
+.week-block:hover { border-color: var(--border2); }
+.week-block.all-done { background: var(--done-bg); border-color: var(--done-border); }
+.week-header { padding: 11px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; background: rgba(255,255,255,0.015); border-bottom: 1px solid var(--border); user-select: none; }
+.week-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted2); flex-shrink: 0; }
+.week-title { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; flex: 1; }
+.week-check-count { font-size: 10px; color: var(--muted); }
+.week-chevron { font-size: 10px; color: var(--muted); transition: transform 0.25s; }
+.week-block.collapsed .week-chevron { transform: rotate(-90deg); }
+.week-content { padding: 14px; }
+.week-block.collapsed .week-content { display: none; }
+
+/* ── TASKS ── */
+.task-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.task-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 10px; background: rgba(255,255,255,0.02);
+  border: 1px solid transparent; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s; border-radius: 2px;
+}
+.task-item:hover { background: rgba(255,255,255,0.04); border-color: var(--border); }
+.task-item.done { background: rgba(61,255,192,0.04); border-color: rgba(61,255,192,0.1); }
+.task-checkbox { width: 15px; height: 15px; border: 1.5px solid var(--border2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; transition: all 0.2s; border-radius: 2px; }
+.task-item.done .task-checkbox { background: var(--p2); border-color: var(--p2); }
+.task-check-icon { font-size: 9px; color: var(--bg); display: none; }
+.task-item.done .task-check-icon { display: block; }
+.task-body { flex: 1; min-width: 0; }
+.task-text { font-size: 11px; line-height: 1.6; }
+.task-item.done .task-text { color: var(--muted); text-decoration: line-through; }
+
+/* Task links */
+.task-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.task-link {
+  font-size: 9px; padding: 2px 8px;
+  border: 1px solid var(--border2); color: var(--muted2);
+  text-decoration: none; letter-spacing: 0.04em;
+  transition: color 0.15s, border-color 0.15s;
+  display: inline-flex; align-items: center; gap: 4px;
+  border-radius: 2px;
+}
+.task-link:hover { color: var(--text); border-color: var(--muted2); }
+.task-link.pt { border-color: rgba(61,255,192,0.2); color: rgba(61,255,192,0.7); }
+.task-link.pt:hover { border-color: var(--p2); color: var(--p2); }
+.task-link.en { border-color: rgba(91,141,239,0.2); color: rgba(91,141,239,0.7); }
+.task-link.en:hover { border-color: var(--p1); color: var(--p1); }
+.task-link.vid { border-color: rgba(255,107,107,0.2); color: rgba(255,107,107,0.7); }
+.task-link.vid:hover { border-color: var(--p3); color: var(--p3); }
+.task-link.exercise { border-color: rgba(255,209,102,0.2); color: rgba(255,209,102,0.7); }
+.task-link.exercise:hover { border-color: var(--p4); color: var(--p4); }
+.link-flag { font-size: 8px; }
+
+.task-type { font-size: 9px; padding: 2px 7px; border-radius: 2px; letter-spacing: 0.05em; text-transform: uppercase; flex-shrink: 0; margin-top: 2px; }
+.type-learn { background: rgba(91,141,239,0.15); color: var(--p1); }
+.type-exercise { background: rgba(255,209,102,0.12); color: var(--p4); }
+.type-challenge { background: rgba(255,107,107,0.12); color: var(--p3); }
+.type-project { background: rgba(61,255,192,0.1); color: var(--p2); }
+.type-english { background: rgba(199,125,255,0.12); color: var(--p5); }
+
+/* ── CALLOUTS ── */
+.challenge-box { border: 1px solid rgba(255,107,107,0.25); background: rgba(255,107,107,0.04); padding: 12px 14px; margin-top: 10px; }
+.challenge-box-title { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p3); margin-bottom: 7px; }
+.challenge-box p { font-size: 11px; color: var(--muted2); line-height: 1.7; }
+.challenge-box code { background: rgba(255,255,255,0.07); padding: 1px 5px; color: var(--p4); font-size: 10px; }
+.tip-box { border: 1px solid rgba(61,255,192,0.2); background: rgba(61,255,192,0.03); padding: 10px 14px; margin-top: 10px; font-size: 11px; color: var(--muted2); line-height: 1.7; }
+.tip-box strong { color: var(--p2); }
+
+/* ── PHASE COLORS ── */
+.p1-color { background: var(--p1); }
+.p2-color { background: var(--p2); }
+.p3-color { background: var(--p3); }
+.p4-color { background: var(--p4); }
+.p5-color { background: var(--p5); }
+.p6-color { background: var(--p6); }
+
+/* ── RESOURCES PAGE ── */
+.res-topbar { margin-bottom: 36px; }
+.res-topbar h1 { font-family: 'Syne', sans-serif; font-size: clamp(24px, 3vw, 38px); font-weight: 800; letter-spacing: -0.02em; }
+.res-topbar h1 em { font-style: normal; color: var(--p2); }
+.res-topbar p { font-size: 12px; color: var(--muted2); margin-top: 8px; line-height: 1.7; }
+
+/* Filter bar */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+.filter-btn {
+  font-size: 10px; padding: 5px 14px; border: 1px solid var(--border2);
+  color: var(--muted2); cursor: pointer; transition: all 0.15s;
+  background: transparent; letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: 2px; font-family: 'IBM Plex Mono', monospace;
+}
+.filter-btn:hover { border-color: var(--muted); color: var(--text); }
+.filter-btn.active { border-color: var(--p2); color: var(--p2); background: rgba(61,255,192,0.06); }
+
+/* Resource categories */
+.res-category { margin-bottom: 40px; }
+.res-category-title {
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+  margin-bottom: 14px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.res-cat-badge { font-size: 9px; padding: 2px 8px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.06em; }
+
+.res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+
+.res-card {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 14px 16px; transition: border-color 0.2s, transform 0.15s;
+  text-decoration: none; display: block;
+}
+.res-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+.res-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.res-card-title { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.4; }
+.res-card-badges { display: flex; gap: 4px; flex-shrink: 0; }
+.res-badge { font-size: 8px; padding: 2px 6px; border-radius: 2px; letter-spacing: 0.05em; text-transform: uppercase; }
+.badge-pt { background: rgba(61,255,192,0.12); color: var(--p2); }
+.badge-en { background: rgba(91,141,239,0.12); color: var(--p1); }
+.badge-free { background: rgba(255,209,102,0.1); color: var(--p4); }
+.badge-video { background: rgba(255,107,107,0.1); color: var(--p3); }
+.badge-doc { background: rgba(199,125,255,0.1); color: var(--p5); }
+.badge-interactive { background: rgba(255,159,28,0.1); color: var(--p6); }
+.res-card-desc { font-size: 10px; color: var(--muted2); line-height: 1.6; }
+.res-card-phase { font-size: 9px; color: var(--muted); margin-top: 8px; letter-spacing: 0.05em; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown { from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .trail-view, .resources-view { padding: 24px 16px 60px; }
+  .view-tabs { padding: 0 16px; }
+  .req-grid { grid-template-columns: 1fr; }
+  .res-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-tag">// sua trilha</div>
+    <h2>Dev Roadmap<br>12 Meses</h2>
+  </div>
+  <div class="sidebar-tabs">
+    <div class="sidebar-tab active" onclick="switchView('trail')">Trilha</div>
+    <div class="sidebar-tab" onclick="switchView('resources')">Recursos</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Progresso</span><span id="global-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="global-bar" style="width:0%"></div></div>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav"></nav>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- VIEW TABS -->
+  <div class="view-tabs">
+    <div class="view-tab active" onclick="switchView('trail')">📋 Trilha</div>
+    <div class="view-tab" onclick="switchView('resources')">📚 Recursos</div>
+  </div>
+
+  <!-- ── TRAIL VIEW ── -->
+  <div class="trail-view visible" id="trail-view">
+
+    <div class="topbar">
+      <div class="topbar-tag">// roadmap personalizado</div>
+      <h1>Sua trilha para o<br>mercado <em>internacional</em></h1>
+      <p class="topbar-sub">Marque cada tarefa e acompanhe seu progresso. Clique nos links 🇧🇷 PT e 🇺🇸 EN para acessar o conteúdo diretamente.</p>
+    </div>
+
+    <div class="project-box">
+      <div class="project-box-tag">// projeto central — construído ao longo da trilha</div>
+      <h3>TaskFlow — Gerenciador de Tarefas em Equipe</h3>
+      <p class="project-desc">Aplicação fullstack real com React + TypeScript no front e Node.js no back. Construído por partes ao longo dos meses. É o centro do seu portfólio.</p>
+      <div class="req-grid">
+        <div class="req-item"><span class="req-icon">▸</span>Autenticação JWT (login, registro, refresh token)</div>
+        <div class="req-item"><span class="req-icon">▸</span>CRUD de projetos e tarefas</div>
+        <div class="req-item"><span class="req-icon">▸</span>Tarefas com prioridade, status e responsável</div>
+        <div class="req-item"><span class="req-icon">▸</span>Dashboard com métricas por status/usuário</div>
+        <div class="req-item"><span class="req-icon">▸</span>Comentários em tarefas com timestamps</div>
+        <div class="req-item"><span class="req-icon">▸</span>Upload de avatar + filtros em tempo real</div>
+        <div class="req-item"><span class="req-icon">▸</span>Sistema de permissões por role</div>
+        <div class="req-item"><span class="req-icon">▸</span>API documentada + deploy público</div>
+      </div>
+      <div class="req-stack">
+        <span class="stack-tag">React 18</span><span class="stack-tag">TypeScript</span><span class="stack-tag">Tailwind</span>
+        <span class="stack-tag">Node.js</span><span class="stack-tag">Express</span><span class="stack-tag">PostgreSQL</span>
+        <span class="stack-tag">Prisma</span><span class="stack-tag">JWT</span><span class="stack-tag">Vercel</span><span class="stack-tag">Railway</span>
+      </div>
+    </div>
+
+    <div id="phases-container"></div>
+  </div>
+
+  <!-- ── RESOURCES VIEW ── -->
+  <div class="resources-view" id="resources-view">
+    <div class="res-topbar">
+      <div class="topbar-tag">// biblioteca de conteúdo</div>
+      <h1>Recursos <em>curados</em></h1>
+      <p>Documentação, vídeos, cursos e exercícios — gratuitos, separados por idioma e fase da trilha.</p>
+    </div>
+
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" onclick="filterRes('all', this)">Todos</button>
+      <button class="filter-btn" onclick="filterRes('js', this)">JavaScript</button>
+      <button class="filter-btn" onclick="filterRes('ts', this)">TypeScript</button>
+      <button class="filter-btn" onclick="filterRes('react', this)">React</button>
+      <button class="filter-btn" onclick="filterRes('node', this)">Node.js</button>
+      <button class="filter-btn" onclick="filterRes('git', this)">Git</button>
+      <button class="filter-btn" onclick="filterRes('db', this)">Banco de Dados</button>
+      <button class="filter-btn" onclick="filterRes('career', this)">Carreira</button>
+      <button class="filter-btn" onclick="filterRes('pt', this)">🇧🇷 PT</button>
+      <button class="filter-btn" onclick="filterRes('en', this)">🇺🇸 EN</button>
+    </div>
+
+    <div id="resources-container"></div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// ─── RESOURCES DATA ────────────────────────────────────────────────────────
+const resources = [
+  // JS
+  { title: 'javascript.info', desc: 'O melhor guia completo de JavaScript moderno, do básico ao avançado.', url: 'https://javascript.info', tags: ['js','en'], badges: ['en','doc','free'], phase: 'Fase 1 — JavaScript' },
+  { title: 'MDN — JavaScript Guide', desc: 'Documentação oficial da linguagem. Referência indispensável para qualquer dev.', url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide', tags: ['js','pt'], badges: ['pt','doc','free'], phase: 'Fase 1 — JavaScript' },
+  { title: 'Curso JS — Gustavo Guanabara (YouTube)', desc: 'Curso gratuito em português, didático para solidificar a base.', url: 'https://youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1&si=UIXEgI7qyaIZerHA', tags: ['js','pt'], badges: ['pt','video','free'], phase: 'Fase 1 — JavaScript' },
+  { title: 'The Event Loop — Philip Roberts (JSConf)', desc: 'A palestra definitiva para entender o Event Loop de uma vez por todas.', url: 'https://www.youtube.com/watch?v=8aGhZQkoFbQ', tags: ['js','en'], badges: ['en','video','free'], phase: 'Fase 1 — JavaScript' },
+  { title: 'JavaScript: The Hard Parts (Frontend Masters)', desc: 'Closures, async, prototype em profundidade. Versão gratuita disponível.', url: 'https://frontendmasters.com/courses/javascript-hard-parts-v2/', tags: ['js','en'], badges: ['en','video','free'], phase: 'Fase 1 — JavaScript' },
+  { title: 'Eloquent JavaScript (livro gratuito)', desc: 'Livro online gratuito, referência clássica em inglês para JS profundo.', url: 'https://eloquentjavascript.net', tags: ['js','en'], badges: ['en','doc','free'], phase: 'Fase 1 — JavaScript' },
+  { title: 'JS na Prática — Rocketseat (YouTube)', desc: 'Vídeos curtos e práticos sobre JavaScript moderno em português.', url: 'https://www.youtube.com/@rocketseat', tags: ['js','pt'], badges: ['pt','video','free'], phase: 'Fase 1 — JavaScript' },
+  { title: 'freeCodeCamp — JS Algorithms', desc: 'Curso gratuito interativo com certificado. Cobre ES6, async, estruturas de dados.', url: 'https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/', tags: ['js','en'], badges: ['en','interactive','free'], phase: 'Fase 1 — JavaScript' },
+
+  // TS
+  { title: 'TypeScript Handbook (oficial)', desc: 'Documentação oficial do TypeScript. Leitura obrigatória do básico ao avançado.', url: 'https://www.typescriptlang.org/docs/handbook/intro.html', tags: ['ts','en'], badges: ['en','doc','free'], phase: 'Fase 1 e 5 — TypeScript' },
+  { title: 'Total TypeScript — Matt Pocock (YouTube)', desc: 'Melhor canal do YouTube sobre TypeScript avançado. Curto e profundo.', url: 'https://www.youtube.com/@mattpocockuk', tags: ['ts','en'], badges: ['en','video','free'], phase: 'Fase 5 — TypeScript Avançado' },
+  { title: 'TypeScript com Dunossauro (YouTube)', desc: 'Canal brasileiro de qualidade sobre TypeScript, com foco em casos reais.', url: 'https://www.youtube.com/@Dunossauro', tags: ['ts','pt'], badges: ['pt','video','free'], phase: 'Fase 1 e 5 — TypeScript' },
+  { title: 'TypeScript Playground', desc: 'Editor interativo online para testar tipos sem setup. Essencial para aprender.', url: 'https://www.typescriptlang.org/play', tags: ['ts','en'], badges: ['en','interactive','free'], phase: 'Fase 1 e 5 — TypeScript' },
+  { title: 'Type Challenges (GitHub)', desc: 'Coleção de desafios de tipagem TypeScript do básico ao extremo.', url: 'https://github.com/type-challenges/type-challenges', tags: ['ts','en'], badges: ['en','interactive','free'], phase: 'Fase 5 — TypeScript Avançado' },
+
+  // React
+  { title: 'react.dev — Documentação Oficial', desc: 'Nova documentação do React com exemplos interativos. A melhor fonte possível.', url: 'https://react.dev', tags: ['react','en'], badges: ['en','doc','free'], phase: 'Fase 2 — React' },
+  { title: 'React com Hooks — Rocketseat (YouTube)', desc: 'Playlist em português cobrindo React moderno com hooks na prática.', url: 'https://www.youtube.com/playlist?list=PL85ITvJ7FLoiXVwHXeOsOuVppGbBzo2dp', tags: ['react','pt'], badges: ['pt','video','free'], phase: 'Fase 2 — React' },
+  { title: 'Scrimba — Learn React for Free', desc: 'Curso interativo gratuito onde você edita o código diretamente no vídeo.', url: 'https://scrimba.com/learn/learnreact', tags: ['react','en'], badges: ['en','interactive','free'], phase: 'Fase 2 — React' },
+  { title: 'TanStack Query Docs', desc: 'Documentação oficial do React Query para gerenciamento de estado servidor.', url: 'https://tanstack.com/query/latest/docs/framework/react/overview', tags: ['react','en'], badges: ['en','doc','free'], phase: 'Fase 2 — React' },
+  { title: 'React Router v6 Docs', desc: 'Documentação oficial com exemplos de rotas aninhadas, protegidas e dinâmicas.', url: 'https://reactrouter.com/en/main', tags: ['react','en'], badges: ['en','doc','free'], phase: 'Fase 2 — React' },
+  { title: 'Tailwind CSS Docs', desc: 'Documentação com busca rápida de utilities. Abra sempre que codar com Tailwind.', url: 'https://tailwindcss.com/docs', tags: ['react','en'], badges: ['en','doc','free'], phase: 'Fase 2 — React' },
+  { title: 'Ignite React — Rocketseat', desc: 'Trilha React profissional gratuita em português com projetos reais.', url: 'https://app.rocketseat.com.br/ignite', tags: ['react','pt'], badges: ['pt','video','free'], phase: 'Fase 2 — React' },
+
+  // Node.js
+  { title: 'Node.js Docs — Guides', desc: 'Documentação oficial com guias sobre módulos, streams, HTTP e mais.', url: 'https://nodejs.org/en/docs/guides', tags: ['node','en'], badges: ['en','doc','free'], phase: 'Fase 4 — Node.js' },
+  { title: 'Node.js Best Practices (GitHub)', desc: 'Repositório com as melhores práticas de produção em Node. Leitura obrigatória.', url: 'https://github.com/goldbergyoni/nodebestpractices', tags: ['node','en'], badges: ['en','doc','free'], phase: 'Fase 4 — Node.js' },
+  { title: 'APIs REST com Node — Rocketseat (YouTube)', desc: 'Série em português construindo uma API REST do zero com boas práticas.', url: 'https://www.youtube.com/watch?v=hHM-hr9q4mo', tags: ['node','pt'], badges: ['pt','video','free'], phase: 'Fase 4 — Node.js' },
+  { title: 'Fastify vs Express — Comparativo', desc: 'Artigo técnico comparando frameworks Node. Útil para entender trade-offs.', url: 'https://www.fastify.io/docs/latest/Guides/Getting-Started/', tags: ['node','en'], badges: ['en','doc','free'], phase: 'Fase 4 — Node.js' },
+  { title: 'Prisma Docs — Getting Started', desc: 'Documentação oficial do Prisma com guia para PostgreSQL e migrations.', url: 'https://www.prisma.io/docs/getting-started', tags: ['node','db','en'], badges: ['en','doc','free'], phase: 'Fase 4 — Node.js' },
+  { title: 'JWT.io', desc: 'Ferramenta para debugar e entender tokens JWT visualmente. Também tem docs.', url: 'https://jwt.io', tags: ['node','en'], badges: ['en','interactive','free'], phase: 'Fase 4 — Node.js' },
+
+  // Git
+  { title: 'Pro Git Book (gratuito)', desc: 'Livro completo e oficial do Git. Disponível em português no site.', url: 'https://git-scm.com/book/pt-br/v2', tags: ['git','pt'], badges: ['pt','doc','free'], phase: 'Fase 3 — Git' },
+  { title: 'Oh My Git! (jogo interativo)', desc: 'Aprenda Git jogando. Visualiza branches e commits de forma gráfica.', url: 'https://ohmygit.org', tags: ['git','en'], badges: ['en','interactive','free'], phase: 'Fase 3 — Git' },
+  { title: 'Learn Git Branching', desc: 'O melhor exercício interativo de branching e rebase. Visual e didático.', url: 'https://learngitbranching.js.org/?locale=pt_BR', tags: ['git','pt'], badges: ['pt','interactive','free'], phase: 'Fase 3 — Git' },
+  { title: 'Conventional Commits', desc: 'Especificação oficial de conventional commits com exemplos.', url: 'https://www.conventionalcommits.org/pt-br/v1.0.0/', tags: ['git','pt'], badges: ['pt','doc','free'], phase: 'Fase 3 — Git' },
+
+  // DB
+  { title: 'PostgreSQL Tutorial', desc: 'Tutorial completo de PostgreSQL com exercícios práticos em inglês.', url: 'https://www.postgresqltutorial.com', tags: ['db','en'], badges: ['en','doc','free'], phase: 'Fase 4 — Banco de Dados' },
+  { title: 'SQLZoo — Exercícios SQL', desc: 'Exercícios SQL interativos do básico ao avançado, com feedback imediato.', url: 'https://sqlzoo.net', tags: ['db','en'], badges: ['en','interactive','free'], phase: 'Fase 4 — Banco de Dados' },
+  { title: 'Mode SQL Tutorial (PT traduzido)', desc: 'Tutorial de SQL com foco analítico. Tem versão traduzida pela comunidade.', url: 'https://mode.com/sql-tutorial/', tags: ['db','en'], badges: ['en','interactive','free'], phase: 'Fase 4 — Banco de Dados' },
+
+  // Career
+  { title: 'LeetCode — Easy Problems', desc: 'Pratique os 20 problemas fáceis mais pedidos em entrevistas tech.', url: 'https://leetcode.com/problemset/all/?difficulty=EASY&page=1', tags: ['career','en'], badges: ['en','interactive','free'], phase: 'Fase 6 — Carreira' },
+  { title: 'NeetCode 150 (Roadmap de Algoritmos)', desc: 'Lista curada dos 150 problemas mais importantes para entrevistas tech, com soluções em vídeo.', url: 'https://neetcode.io/roadmap', tags: ['career','en'], badges: ['en','video','free'], phase: 'Fase 6 — Carreira' },
+  { title: 'Tech Interview Handbook', desc: 'Guia completo para entrevistas técnicas: algoritmos, system design, behavioral.', url: 'https://www.techinterviewhandbook.org', tags: ['career','en'], badges: ['en','doc','free'], phase: 'Fase 6 — Carreira' },
+  { title: 'Remote.com — Vagas Remotas', desc: 'Plataforma de vagas remotas globais. Filtre por Junior e Stack.', url: 'https://remote.com/jobs', tags: ['career','en'], badges: ['en','free'], phase: 'Fase 6 — Carreira' },
+  { title: 'Como escrever um README incrível', desc: 'Artigo em português com template e dicas para READMEs de portfólio.', url: 'https://dev.to/reginadiana/como-escrever-um-readme-md-sensacional-no-github-4509', tags: ['career','pt'], badges: ['pt','doc','free'], phase: 'Fase 6 — Carreira' },
+  { title: 'freeCodeCamp — Responsive Web Design', desc: 'Certificação gratuita com 300h de projetos. Ótimo para portfólio inicial.', url: 'https://www.freecodecamp.org/learn/2022/responsive-web-design/', tags: ['career','en'], badges: ['en','interactive','free'], phase: 'Fase 6 — Carreira' },
+  { title: 'Currículo para Dev — Guia (PT)', desc: 'Artigo detalhado sobre como montar currículo e LinkedIn para vaga de dev.', url: 'https://dev.to/womakerscode/dicas-para-o-curriculo-de-desenvolvedoras-1p2o', tags: ['career','pt'], badges: ['pt','doc','free'], phase: 'Fase 6 — Carreira' },
+];
+
+// ─── PHASES DATA ────────────────────────────────────────────────────────────
+const phases = [
+  {
+    id: 'phase1', color: 'p1-color', title: 'JavaScript Profundo', duration: 'Meses 1–3',
+    weeks: [
+      {
+        title: 'Fundamentos que você achava que sabia',
+        tasks: [
+          { text: 'Estude var vs let vs const: escopo de bloco, hoisting e temporal dead zone', type: 'learn', links: [
+            { label: 'MDN Hoisting', url: 'https://developer.mozilla.org/pt-BR/docs/Glossary/Hoisting', lang: 'pt' },
+            { label: 'javascript.info Variables', url: 'https://javascript.info/variables', lang: 'en' },
+          ]},
+          { text: 'Exercício: crie 5 exemplos onde hoisting causa comportamento inesperado e explique em comentários', type: 'exercise' },
+          { text: 'Estude closures com exemplos práticos (contador, memoize)', type: 'learn', links: [
+            { label: 'MDN Closures PT', url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Closures', lang: 'pt' },
+            { label: 'javascript.info Closure', url: 'https://javascript.info/closure', lang: 'en' },
+          ]},
+          { text: 'Exercício: escreva makeCounter() que retorna increment, decrement e reset sem usar classe', type: 'exercise' },
+          { text: 'Leia MDN: Closures em inglês para praticar leitura técnica', type: 'english', links: [
+            { label: 'MDN EN Closures', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures', lang: 'en' },
+          ]},
+        ],
+        challenge: { title: 'Desafio da semana', text: 'Implemente <code>once(fn)</code> que garante que fn seja chamada no máximo uma vez, retornando undefined nas chamadas seguintes.' },
+        tip: '<strong>Ferramenta:</strong> instale o Node.js e use o terminal para rodar seus exercícios. Ambiente real desde o dia 1.',
+      },
+      {
+        title: 'Arrays, objetos e métodos funcionais',
+        tasks: [
+          { text: 'Estude map, filter, reduce, find, some, every, flat, flatMap com exemplos reais', type: 'learn', links: [
+            { label: 'MDN Array PT', url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array', lang: 'pt' },
+            { label: 'javascript.info Arrays', url: 'https://javascript.info/array-methods', lang: 'en' },
+          ]},
+          { text: 'Exercício: dado array de produtos, filtre por categoria, verifique preço e reduza para total', type: 'exercise' },
+          { text: 'Estude destructuring, spread e rest operator', type: 'learn', links: [
+            { label: 'javascript.info Destructuring', url: 'https://javascript.info/destructuring-assignment', lang: 'en' },
+            { label: 'MDN Spread PT', url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Operators/Spread_syntax', lang: 'pt' },
+          ]},
+          { text: 'Exercício: refatore 3 funções antigas suas usando destructuring nos parâmetros', type: 'exercise' },
+          { text: 'Estude Object.keys, values, entries e como iterar objetos', type: 'learn', links: [
+            { label: 'MDN Object.entries PT', url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Object/entries', lang: 'pt' },
+          ]},
+        ],
+        challenge: { title: 'Desafio da semana', text: 'Implemente <code>groupBy(arr, key)</code>: retorna objeto onde cada valor da chave vira propriedade com array dos itens.' },
+        tip: '<strong>Dica:</strong> não use for loops essa semana. Force-se a resolver tudo com métodos funcionais.',
+      },
+      {
+        title: 'Async: Promises, Async/Await e Event Loop',
+        tasks: [
+          { text: 'Entenda o Event Loop: call stack, task queue, microtask queue', type: 'learn', links: [
+            { label: '▶ Philip Roberts — Event Loop', url: 'https://www.youtube.com/watch?v=8aGhZQkoFbQ', lang: 'vid' },
+            { label: 'javascript.info Event Loop', url: 'https://javascript.info/event-loop', lang: 'en' },
+          ]},
+          { text: 'Exercício: preveja a ordem de saída de snippets com setTimeout, Promise.then e código síncrono', type: 'exercise', links: [
+            { label: 'JSVisualize — praticar', url: 'https://www.jsv9000.app', lang: 'tool' },
+          ]},
+          { text: 'Estude Promise.all, Promise.allSettled, Promise.race', type: 'learn', links: [
+            { label: 'javascript.info Promises', url: 'https://javascript.info/promise-api', lang: 'en' },
+            { label: 'MDN Promise PT', url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Promise', lang: 'pt' },
+          ]},
+          { text: 'Exercício: 3 chamadas à JSONPlaceholder em paralelo com Promise.all', type: 'exercise', links: [
+            { label: 'JSONPlaceholder API', url: 'https://jsonplaceholder.typicode.com', lang: 'tool' },
+          ]},
+          { text: 'Implemente tratamento de erros com try/catch em async/await', type: 'exercise' },
+        ],
+        challenge: { title: 'Desafio da semana', text: 'Crie <code>fetchWithRetry(url, retries)</code> que tenta buscar uma URL até N vezes com 1s de espera entre tentativas.' },
+      },
+      {
+        title: 'Módulos, classes e padrões modernos',
+        tasks: [
+          { text: 'Estude ES Modules: import/export, default vs named, dynamic import()', type: 'learn', links: [
+            { label: 'javascript.info Modules', url: 'https://javascript.info/modules-intro', lang: 'en' },
+          ]},
+          { text: 'Estude Classes em JS: constructor, herança, static, getters/setters', type: 'learn', links: [
+            { label: 'MDN Classes PT', url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Classes', lang: 'pt' },
+            { label: 'javascript.info Classes', url: 'https://javascript.info/classes', lang: 'en' },
+          ]},
+          { text: 'Exercício: crie classe BankAccount com deposit, withdraw e getBalance', type: 'exercise' },
+          { text: 'Estude o padrão Observer e implemente um EventEmitter simples', type: 'learn' },
+        ],
+        challenge: { title: 'Desafio da semana', text: 'Crie <code>EventBus</code> com <code>on</code>, <code>off</code> e <code>emit</code>. Suporte múltiplos listeners por evento.' },
+      },
+      {
+        title: 'Introdução ao TypeScript',
+        tasks: [
+          { text: 'Instale TypeScript e configure tsconfig.json básico', type: 'learn', links: [
+            { label: 'TS Getting Started EN', url: 'https://www.typescriptlang.org/docs/handbook/typescript-tooling-in-5-minutes.html', lang: 'en' },
+          ]},
+          { text: 'Aprenda tipos básicos: string, number, boolean, array, tuple, enum, unknown, never', type: 'learn', links: [
+            { label: 'TS Handbook — Basic Types', url: 'https://www.typescriptlang.org/docs/handbook/2/everyday-types.html', lang: 'en' },
+            { label: '▶ Dunossauro — TS PT', url: 'https://www.youtube.com/@Dunossauro', lang: 'vid' },
+          ]},
+          { text: 'Estude interfaces vs types: quando usar cada um', type: 'learn', links: [
+            { label: 'TS Handbook — Interfaces', url: 'https://www.typescriptlang.org/docs/handbook/2/objects.html', lang: 'en' },
+          ]},
+          { text: 'Exercício: reescreva exercícios de array em TypeScript com tipagem completa', type: 'exercise', links: [
+            { label: 'TS Playground', url: 'https://www.typescriptlang.org/play', lang: 'tool' },
+          ]},
+          { text: 'Estude generics básicos: function identity<T>(arg: T): T', type: 'learn' },
+        ],
+        challenge: { title: 'Desafio', text: 'Reescreva <code>groupBy</code> com generics: <code>groupBy&lt;T&gt;(arr: T[], key: keyof T): Record&lt;string, T[]&gt;</code>.' },
+      },
+      {
+        title: 'Mini projeto: App de clima (Node.js CLI)',
+        tasks: [
+          { text: '[PROJETO] App de clima no terminal que recebe cidade por argumento', type: 'project', links: [
+            { label: 'OpenWeatherMap API', url: 'https://openweathermap.org/api', lang: 'tool' },
+          ]},
+          { text: '[PROJETO] Use a API OpenWeatherMap com async/await', type: 'project' },
+          { text: '[PROJETO] Cache simples: mesma cidade buscada nos últimos 5 min usa memória', type: 'project' },
+          { text: 'Escreva o README em inglês com install e usage', type: 'english', links: [
+            { label: 'README Template', url: 'https://github.com/othneildrew/Best-README-Template', lang: 'en' },
+          ]},
+          { text: 'Suba no GitHub com commits organizados (conventional commits)', type: 'project', links: [
+            { label: 'Conventional Commits', url: 'https://www.conventionalcommits.org/pt-br/', lang: 'pt' },
+          ]},
+        ],
+        tip: '<strong>Primeiro commit público!</strong> A partir daqui, tudo vai para o GitHub.',
+      },
+    ]
+  },
+  {
+    id: 'phase2', color: 'p2-color', title: 'React + TypeScript', duration: 'Meses 2–4',
+    weeks: [
+      {
+        title: 'Thinking in React',
+        tasks: [
+          { text: 'Leia o guia "Thinking in React" na documentação oficial', type: 'english', links: [
+            { label: 'Thinking in React (EN)', url: 'https://react.dev/learn/thinking-in-react', lang: 'en' },
+            { label: 'React docs PT-BR', url: 'https://pt-br.react.dev/learn', lang: 'pt' },
+          ]},
+          { text: 'Entenda a árvore de componentes, props vs state, one-way data flow', type: 'learn' },
+          { text: 'Configure um projeto com Vite + React + TypeScript', type: 'learn', links: [
+            { label: 'Vite Getting Started', url: 'https://vitejs.dev/guide/', lang: 'en' },
+            { label: '▶ Setup Vite + React PT', url: 'https://www.youtube.com/watch?v=vr-I6ky3Uqo', lang: 'vid' },
+          ]},
+          { text: 'Exercício: decomponha uma página de e-commerce em componentes no papel', type: 'exercise' },
+          { text: 'Crie seus primeiros 5 componentes com props tipadas em TypeScript', type: 'exercise' },
+        ],
+        challenge: { title: 'Desafio', text: 'Crie <code>DataTable&lt;T&gt;</code> genérico que recebe columns e data como props e renderiza tabela dinamicamente.' },
+      },
+      {
+        title: 'Hooks essenciais',
+        tasks: [
+          { text: 'Domine useState: primitivo, objeto, array, estado derivado', type: 'learn', links: [
+            { label: 'useState Docs EN', url: 'https://react.dev/reference/react/useState', lang: 'en' },
+          ]},
+          { text: 'Domine useEffect: dependências, cleanup, quando não usar', type: 'learn', links: [
+            { label: 'useEffect Docs EN', url: 'https://react.dev/reference/react/useEffect', lang: 'en' },
+            { label: '▶ useEffect na prática PT', url: 'https://www.youtube.com/watch?v=bGzanfKVFeU', lang: 'vid' },
+          ]},
+          { text: 'Exercício: crie um Timer que conta regressivamente com pause/resume/reset', type: 'exercise' },
+          { text: 'Estude useRef: referência de DOM e valores mutáveis sem re-render', type: 'learn' },
+          { text: 'Estude useMemo e useCallback: quando realmente importa', type: 'learn', links: [
+            { label: 'useMemo Docs EN', url: 'https://react.dev/reference/react/useMemo', lang: 'en' },
+          ]},
+        ],
+        challenge: { title: 'Desafio', text: 'Implemente <code>useLocalStorage(key, initialValue)</code> que sincroniza estado com localStorage como se fosse useState.' },
+      },
+      {
+        title: 'React Router e navegação',
+        tasks: [
+          { text: 'Instale e configure React Router v6', type: 'learn', links: [
+            { label: 'React Router Docs EN', url: 'https://reactrouter.com/en/main/start/tutorial', lang: 'en' },
+          ]},
+          { text: 'Entenda rotas aninhadas, dinâmicas (:id) e protegidas', type: 'learn' },
+          { text: 'Exercício: crie SPA com 4 páginas: Home, About, Users, Users/:id', type: 'exercise' },
+          { text: 'Implemente rota protegida que redireciona para /login se não autenticado', type: 'exercise' },
+          { text: 'Estude useNavigate, useParams, useLocation', type: 'learn' },
+        ],
+        challenge: { title: 'Desafio', text: 'Adicione breadcrumbs dinâmicos que se atualizam pela rota atual. Ex: Home > Users > João.' },
+      },
+      {
+        title: 'Consumo de APIs e estado global',
+        tasks: [
+          { text: 'Estude o padrão loading/error/data para requisições assíncronas', type: 'learn' },
+          { text: 'Instale e aprenda TanStack Query para cache de servidor', type: 'learn', links: [
+            { label: 'TanStack Query Docs EN', url: 'https://tanstack.com/query/latest/docs/framework/react/overview', lang: 'en' },
+            { label: '▶ React Query PT', url: 'https://www.youtube.com/watch?v=_FuDMEgIy7I', lang: 'vid' },
+          ]},
+          { text: 'Exercício: refaça o app de clima como componente React com TanStack Query', type: 'exercise' },
+          { text: 'Estude Context API para estado global (tema, autenticação)', type: 'learn', links: [
+            { label: 'Context Docs EN', url: 'https://react.dev/reference/react/createContext', lang: 'en' },
+          ]},
+          { text: 'Exercício: implemente AuthContext com login/logout e hook useAuth', type: 'exercise' },
+        ],
+        challenge: { title: 'Desafio', text: 'Crie <code>usePaginatedList(url)</code> que expõe page, totalPages, goNext, goPrev e items com skeleton de loading.' },
+      },
+      {
+        title: 'Tailwind CSS + design de componentes',
+        tasks: [
+          { text: 'Configure Tailwind CSS no projeto Vite', type: 'learn', links: [
+            { label: 'Tailwind + Vite Guide', url: 'https://tailwindcss.com/docs/guides/vite', lang: 'en' },
+            { label: '▶ Tailwind em 30min PT', url: 'https://www.youtube.com/watch?v=e5bnehmJ_Kk', lang: 'vid' },
+          ]},
+          { text: 'Aprenda utilities principais: spacing, flex, grid, colors, shadows', type: 'learn', links: [
+            { label: 'Tailwind Docs EN', url: 'https://tailwindcss.com/docs', lang: 'en' },
+          ]},
+          { text: 'Exercício: recrie um design do Figma Community usando apenas Tailwind', type: 'exercise', links: [
+            { label: 'Figma Community', url: 'https://www.figma.com/community', lang: 'tool' },
+          ]},
+          { text: 'Aprenda dark mode com Tailwind', type: 'learn' },
+        ],
+        tip: '<strong>Não invente o design.</strong> Copie layouts prontos do Figma Community para aprender a implementar.',
+      },
+      {
+        title: '[TASKFLOW] Setup e autenticação front-end',
+        tasks: [
+          { text: '[TASKFLOW] Crie o repositório com README e .gitignore', type: 'project' },
+          { text: '[TASKFLOW] Configure Vite + React + TypeScript + Tailwind + React Router', type: 'project' },
+          { text: '[TASKFLOW] Crie páginas: Login, Register, Dashboard (protegida)', type: 'project' },
+          { text: '[TASKFLOW] Implemente AuthContext com estado de autenticação (mock)', type: 'project' },
+          { text: '[TASKFLOW] Crie layout base: sidebar, topbar, área de conteúdo', type: 'project' },
+        ],
+        challenge: { title: 'Desafio do projeto', text: 'Formulário de login com validação client-side: email válido, senha mín 8 chars, erros inline. Sem bibliotecas de form — implemente na mão.' },
+      },
+    ]
+  },
+  {
+    id: 'phase3', color: 'p3-color', title: 'Git & Boas Práticas', duration: 'Mês 3 (paralelo)',
+    weeks: [
+      {
+        title: 'Git além do básico',
+        tasks: [
+          { text: 'Revise: init, add, commit, push, pull, clone', type: 'learn', links: [
+            { label: 'Pro Git Book PT', url: 'https://git-scm.com/book/pt-br/v2', lang: 'pt' },
+          ]},
+          { text: 'Estude branching: branch, checkout, merge, rebase', type: 'learn', links: [
+            { label: 'Learn Git Branching', url: 'https://learngitbranching.js.org/?locale=pt_BR', lang: 'pt' },
+            { label: 'Oh My Git! (jogo)', url: 'https://ohmygit.org', lang: 'en' },
+          ]},
+          { text: 'Entenda merge vs rebase: quando usar cada um', type: 'learn', links: [
+            { label: 'Atlassian Rebase Guide EN', url: 'https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase', lang: 'en' },
+          ]},
+          { text: 'Exercício: simule feature branch — crie branch, faça commits, abra PR, faça merge', type: 'exercise' },
+          { text: 'Estude git stash, cherry-pick, bisect', type: 'learn' },
+        ],
+        challenge: { title: 'Desafio', text: 'Simule um conflito de merge: duas branches modificam a mesma linha. Resolva manualmente no editor sem aceitar cegamente uma versão.' },
+      },
+      {
+        title: 'Qualidade de código',
+        tasks: [
+          { text: 'Configure ESLint + Prettier no seu projeto TypeScript', type: 'learn', links: [
+            { label: 'ESLint Getting Started', url: 'https://eslint.org/docs/user-guide/getting-started', lang: 'en' },
+            { label: 'Prettier Docs EN', url: 'https://prettier.io/docs/en/index.html', lang: 'en' },
+          ]},
+          { text: 'Estude Clean Code básico: nomes descritivos, funções pequenas', type: 'learn', links: [
+            { label: '▶ Clean Code PT resumo', url: 'https://www.youtube.com/watch?v=ln6t3uyTveQ', lang: 'vid' },
+          ]},
+          { text: 'Exercício: pegue código antigo seu e refatore com princípios de Clean Code', type: 'exercise' },
+          { text: 'Estude conventional commits e configure Husky + lint-staged', type: 'learn', links: [
+            { label: 'Conventional Commits PT', url: 'https://www.conventionalcommits.org/pt-br/', lang: 'pt' },
+            { label: 'Husky Docs EN', url: 'https://typicode.github.io/husky/', lang: 'en' },
+          ]},
+        ],
+        tip: '<strong>Commits descritivos</strong> separam um portfólio profissional de um amador. Empresas internacionais leem seus commits.',
+      },
+    ]
+  },
+  {
+    id: 'phase4', color: 'p4-color', title: 'Back-end: Node.js + Express', duration: 'Meses 4–6',
+    weeks: [
+      {
+        title: 'Node.js e o ambiente servidor',
+        tasks: [
+          { text: 'Entenda I/O não-bloqueante do Node.js vs linguagens tradicionais', type: 'learn', links: [
+            { label: 'Node.js Docs EN', url: 'https://nodejs.org/en/docs/guides', lang: 'en' },
+            { label: '▶ Node.js intro PT', url: 'https://www.youtube.com/watch?v=DiXbJL3iWVs', lang: 'vid' },
+          ]},
+          { text: 'Explore módulos nativos: fs, path, os, http', type: 'learn' },
+          { text: 'Exercício: script que lê todos os .js de uma pasta e exibe número de linhas', type: 'exercise' },
+          { text: 'Configure TypeScript no Node com ts-node e tsconfig para backend', type: 'learn', links: [
+            { label: 'ts-node Docs EN', url: 'https://typestrong.org/ts-node/docs/', lang: 'en' },
+          ]},
+        ],
+      },
+      {
+        title: 'Express e REST APIs',
+        tasks: [
+          { text: 'Entenda REST: recursos, verbos HTTP, status codes', type: 'learn', links: [
+            { label: 'REST API Tutorial EN', url: 'https://restfulapi.net', lang: 'en' },
+            { label: 'HTTP Status Codes', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Status', lang: 'pt' },
+          ]},
+          { text: 'Crie servidor Express com rotas GET, POST, PUT, DELETE', type: 'learn', links: [
+            { label: 'Express Docs EN', url: 'https://expressjs.com/en/starter/basic-routing.html', lang: 'en' },
+            { label: '▶ API REST com Express PT', url: 'https://www.youtube.com/watch?v=hHM-hr9q4mo', lang: 'vid' },
+          ]},
+          { text: 'Estude middlewares: o que são, como funcionam, como criar', type: 'learn' },
+          { text: 'Exercício: API de tasks em memória com CRUD completo', type: 'exercise' },
+          { text: 'Implemente validação de request body com Zod', type: 'exercise', links: [
+            { label: 'Zod Docs EN', url: 'https://zod.dev', lang: 'en' },
+          ]},
+        ],
+        challenge: { title: 'Desafio', text: 'Middleware de rate limiting: bloqueia IP que fez mais de 100 req/min, retornando 429. Sem biblioteca, usando Map em memória.' },
+      },
+      {
+        title: 'PostgreSQL e Prisma',
+        tasks: [
+          { text: 'Instale PostgreSQL localmente e aprenda o básico do psql', type: 'learn', links: [
+            { label: 'PostgreSQL Tutorial EN', url: 'https://www.postgresqltutorial.com', lang: 'en' },
+            { label: 'SQLZoo — Exercícios', url: 'https://sqlzoo.net', lang: 'en' },
+          ]},
+          { text: 'Revise SQL: SELECT, JOIN, WHERE, GROUP BY, subqueries', type: 'learn' },
+          { text: 'Exercício: crie banco com 3 tabelas relacionadas e faça queries com JOIN', type: 'exercise' },
+          { text: 'Instale Prisma, configure schema e rode migrations', type: 'learn', links: [
+            { label: 'Prisma Getting Started EN', url: 'https://www.prisma.io/docs/getting-started', lang: 'en' },
+            { label: '▶ Prisma PT', url: 'https://www.youtube.com/watch?v=RebA5J-rlwg', lang: 'vid' },
+          ]},
+          { text: 'Reescreva a API de tasks usando Prisma + PostgreSQL', type: 'exercise' },
+        ],
+        tip: '<strong>Aprenda SQL antes do ORM.</strong> Quando Prisma gerar query lenta, você precisa de SQL para depurar.',
+      },
+      {
+        title: 'Autenticação com JWT',
+        tasks: [
+          { text: 'Entenda como JWT funciona: header.payload.signature, expiração, refresh', type: 'learn', links: [
+            { label: 'JWT.io — Debugger', url: 'https://jwt.io', lang: 'tool' },
+            { label: '▶ JWT explicado PT', url: 'https://www.youtube.com/watch?v=soGRyl9ztjI', lang: 'vid' },
+          ]},
+          { text: 'Implemente registro e login: bcrypt para hash, geração de JWT', type: 'exercise', links: [
+            { label: 'bcrypt npm', url: 'https://www.npmjs.com/package/bcrypt', lang: 'en' },
+          ]},
+          { text: 'Crie middleware de autenticação que valida token em rotas protegidas', type: 'exercise' },
+          { text: 'Implemente refresh token: novo access token sem re-login', type: 'exercise' },
+          { text: 'Estude boas práticas: helmet.js, CORS, nunca logar senhas', type: 'learn', links: [
+            { label: 'helmet.js Docs EN', url: 'https://helmetjs.github.io', lang: 'en' },
+          ]},
+        ],
+        challenge: { title: 'Desafio', text: 'Implemente blacklist de tokens: no logout, token fica inválido antes de expirar. Use Set em memória.' },
+      },
+      {
+        title: '[TASKFLOW] API back-end completa',
+        tasks: [
+          { text: '[TASKFLOW] Crie o projeto back-end: Node + Express + TypeScript + Prisma', type: 'project' },
+          { text: '[TASKFLOW] Schema Prisma: User, Project, Task, Comment', type: 'project' },
+          { text: '[TASKFLOW] Auth completa: register, login, refresh, logout', type: 'project' },
+          { text: '[TASKFLOW] CRUD de projetos e tarefas com autorização por owner', type: 'project' },
+          { text: '[TASKFLOW] CRUD de comentários em tarefas', type: 'project' },
+        ],
+        challenge: { title: 'Desafio do projeto', text: 'Sistema de permissões: Project tem owner e members com roles (ADMIN, MEMBER, VIEWER). Middleware verifica permissão por rota.' },
+      },
+      {
+        title: '[TASKFLOW] Integração front + back + deploy',
+        tasks: [
+          { text: '[TASKFLOW] Conecte o front React ao back substituindo mocks por chamadas reais', type: 'project' },
+          { text: '[TASKFLOW] Upload de avatar com multer', type: 'project', links: [
+            { label: 'multer npm EN', url: 'https://www.npmjs.com/package/multer', lang: 'en' },
+          ]},
+          { text: '[TASKFLOW] Deploy do back no Railway', type: 'project', links: [
+            { label: 'Railway Docs EN', url: 'https://docs.railway.app', lang: 'en' },
+          ]},
+          { text: '[TASKFLOW] Deploy do front no Vercel', type: 'project', links: [
+            { label: 'Vercel Docs EN', url: 'https://vercel.com/docs', lang: 'en' },
+          ]},
+          { text: '[TASKFLOW] README completo em inglês com screenshots', type: 'english', links: [
+            { label: 'Best README Template', url: 'https://github.com/othneildrew/Best-README-Template', lang: 'en' },
+          ]},
+        ],
+        tip: '<strong>Projeto no ar!</strong> Link público vale 10x mais que repositório que só roda localmente.',
+      },
+    ]
+  },
+  {
+    id: 'phase5', color: 'p5-color', title: 'TypeScript Avançado + Testes', duration: 'Meses 7–9',
+    weeks: [
+      {
+        title: 'TypeScript avançado',
+        tasks: [
+          { text: 'Estude utility types: Partial, Required, Pick, Omit, Record, ReturnType', type: 'learn', links: [
+            { label: 'TS Utility Types EN', url: 'https://www.typescriptlang.org/docs/handbook/utility-types.html', lang: 'en' },
+            { label: '▶ Total TypeScript (YouTube)', url: 'https://www.youtube.com/@mattpocockuk', lang: 'vid' },
+          ]},
+          { text: 'Exercício: use Partial para criar updateUser que aceita qualquer subconjunto dos campos', type: 'exercise' },
+          { text: 'Estude conditional types: T extends U ? X : Y', type: 'learn' },
+          { text: 'Estude mapped types: { [K in keyof T]: ... }', type: 'learn' },
+          { text: 'Exercício: implemente DeepPartial<T> usando tipos recursivos', type: 'exercise', links: [
+            { label: 'Type Challenges (GitHub)', url: 'https://github.com/type-challenges/type-challenges', lang: 'en' },
+          ]},
+        ],
+        challenge: { title: 'Desafio', text: 'Crie <code>ApiResponse&lt;T&gt;</code> que representa sucesso e erro. TypeScript deve forçar check antes de acessar data.' },
+      },
+      {
+        title: 'Testes com Vitest',
+        tasks: [
+          { text: 'Entenda por que testar: confiança no refactor, documentação viva', type: 'learn', links: [
+            { label: '▶ Por que testar? PT', url: 'https://www.youtube.com/watch?v=hryHy3LBHNY', lang: 'vid' },
+          ]},
+          { text: 'Configure Vitest no projeto', type: 'learn', links: [
+            { label: 'Vitest Docs EN', url: 'https://vitest.dev/guide/', lang: 'en' },
+          ]},
+          { text: 'Aprenda: describe, it, expect, beforeEach, afterEach', type: 'learn' },
+          { text: 'Exercício: escreva testes para groupBy, once, fetchWithRetry', type: 'exercise' },
+          { text: 'Aprenda mocks: vi.mock, vi.spyOn para isolar dependências', type: 'learn' },
+        ],
+        challenge: { title: 'Desafio', text: 'Escreva testes para POST /auth/login: credenciais válidas, senha errada, email inexistente, payload incompleto.' },
+      },
+      {
+        title: 'Testes de componentes React',
+        tasks: [
+          { text: 'Instale React Testing Library e entenda a filosofia: testar comportamento, não implementação', type: 'learn', links: [
+            { label: 'Testing Library Docs EN', url: 'https://testing-library.com/docs/react-testing-library/intro/', lang: 'en' },
+          ]},
+          { text: 'Aprenda queries: getByRole, getByText, queryBy, findBy', type: 'learn' },
+          { text: 'Exercício: teste o componente Login — erros, chamada à API, redirecionamento em sucesso', type: 'exercise' },
+          { text: 'Estude user-event para simular interações reais', type: 'learn' },
+          { text: '[TASKFLOW] Adicione testes nos 3 componentes mais críticos', type: 'project' },
+        ],
+      },
+      {
+        title: 'CI/CD com GitHub Actions',
+        tasks: [
+          { text: 'Entenda o conceito de CI/CD: integração contínua, entrega contínua', type: 'learn', links: [
+            { label: 'GitHub Actions Docs EN', url: 'https://docs.github.com/en/actions/quickstart', lang: 'en' },
+            { label: '▶ GitHub Actions PT', url: 'https://www.youtube.com/watch?v=IHjzF5R03uc', lang: 'vid' },
+          ]},
+          { text: 'Crie workflow que roda testes em todo PR', type: 'exercise' },
+          { text: 'Adicione type-check (tsc --noEmit) e lint no workflow', type: 'exercise' },
+          { text: '[TASKFLOW] Deploy automático no merge para main', type: 'project' },
+          { text: 'Adicione badge de CI no README', type: 'project' },
+        ],
+        challenge: { title: 'Desafio', text: 'Configure branch protection no GitHub: main só aceita merge se CI passou. Igual ao processo de empresas reais.' },
+      },
+    ]
+  },
+  {
+    id: 'phase6', color: 'p6-color', title: 'Empregabilidade Internacional', duration: 'Meses 10–12',
+    weeks: [
+      {
+        title: 'Portfólio e presença online',
+        tasks: [
+          { text: 'Crie portfólio pessoal com deploy no Vercel ou GitHub Pages', type: 'project', links: [
+            { label: 'GitHub Pages Docs EN', url: 'https://pages.github.com', lang: 'en' },
+          ]},
+          { text: 'Escreva README do TaskFlow em inglês profissional com screenshots', type: 'english', links: [
+            { label: 'Best README Template', url: 'https://github.com/othneildrew/Best-README-Template', lang: 'en' },
+            { label: 'Como escrever README PT', url: 'https://dev.to/reginadiana/como-escrever-um-readme-md-sensacional-no-github-4509', lang: 'pt' },
+          ]},
+          { text: 'Atualize LinkedIn em inglês: headline, about, experiência', type: 'english', links: [
+            { label: 'Guia LinkedIn Dev PT', url: 'https://dev.to/womakerscode/dicas-para-o-curriculo-de-desenvolvedoras-1p2o', lang: 'pt' },
+          ]},
+          { text: 'Configure GitHub Profile README com skills e projetos', type: 'project', links: [
+            { label: 'Profile README Guide EN', url: 'https://github.com/abhisheknaiidu/awesome-github-profile-readme', lang: 'en' },
+          ]},
+        ],
+        tip: '<strong>LinkedIn em inglês</strong> é obrigatório para vagas remotas. Headline: "Full Stack Developer | React · Node.js · TypeScript | Open to remote"',
+      },
+      {
+        title: 'Entrevistas técnicas: algoritmos',
+        tasks: [
+          { text: 'Revise estruturas: arrays, strings, hashmaps, stacks, queues', type: 'learn', links: [
+            { label: 'NeetCode Roadmap EN', url: 'https://neetcode.io/roadmap', lang: 'en' },
+          ]},
+          { text: 'Resolva 10 problemas fáceis no LeetCode (Two Sum, Valid Parentheses…)', type: 'exercise', links: [
+            { label: 'LeetCode Easy EN', url: 'https://leetcode.com/problemset/all/?difficulty=EASY', lang: 'en' },
+          ]},
+          { text: 'Resolva 5 problemas médios relacionados a strings e arrays', type: 'exercise' },
+          { text: 'Pratique explicar raciocínio em voz alta em inglês enquanto resolve', type: 'english' },
+          { text: 'Estude Big O: O(n), O(n²), O(log n) — identificar, não decorar', type: 'learn', links: [
+            { label: 'Big O Cheatsheet EN', url: 'https://www.bigocheatsheet.com', lang: 'en' },
+          ]},
+        ],
+        challenge: { title: 'Desafio', text: 'Grave um vídeo de 5 minutos resolvendo um LeetCode em inglês, explicando o raciocínio. O exercício de falar código em inglês é essencial.' },
+      },
+      {
+        title: 'System design básico + Docker',
+        tasks: [
+          { text: 'Estude trade-offs: REST vs GraphQL, SQL vs NoSQL', type: 'learn', links: [
+            { label: 'System Design Primer EN', url: 'https://github.com/donnemartin/system-design-primer', lang: 'en' },
+            { label: 'Tech Interview Handbook EN', url: 'https://www.techinterviewhandbook.org', lang: 'en' },
+          ]},
+          { text: 'Entenda: escalabilidade horizontal, cache, CDN, load balancer', type: 'learn' },
+          { text: 'Estude Docker básico: container, Dockerfile, docker-compose', type: 'learn', links: [
+            { label: '▶ Docker em 1h PT', url: 'https://www.youtube.com/watch?v=np_vyd7QlXk', lang: 'vid' },
+            { label: 'Docker Docs EN', url: 'https://docs.docker.com/get-started/', lang: 'en' },
+          ]},
+          { text: '[TASKFLOW] Dockerize front + back + banco com docker-compose', type: 'project' },
+        ],
+      },
+      {
+        title: 'Inglês técnico para comunicação',
+        tasks: [
+          { text: 'Pratique descrever seu projeto em inglês: 30s, 2min, 5min', type: 'english' },
+          { text: 'Aprenda frases para entrevistas: "I approached this by…", "The trade-off is…"', type: 'english', links: [
+            { label: 'Tech Interview Phrases EN', url: 'https://www.techinterviewhandbook.org/behavioral-interview/', lang: 'en' },
+          ]},
+          { text: 'Envie ao menos 1 mensagem em projeto open source em inglês (issue ou discussion)', type: 'english' },
+          { text: 'Participe de 1 comunidade em inglês (Dev.to, Discord de open source)', type: 'english', links: [
+            { label: 'Dev.to EN', url: 'https://dev.to', lang: 'en' },
+          ]},
+        ],
+        challenge: { title: 'Desafio', text: 'Escreva uma cover letter em inglês de 3 parágrafos para uma vaga real que você achou. Peça ao ChatGPT para revisar.' },
+      },
+      {
+        title: 'Aplicações e estratégia de vagas',
+        tasks: [
+          { text: 'Pesquise plataformas: Remote.com, Turing, Torre, LinkedIn (filtro Remote)', type: 'learn', links: [
+            { label: 'Remote.com Jobs EN', url: 'https://remote.com/jobs', lang: 'en' },
+            { label: 'Torre.ai', url: 'https://torre.ai', lang: 'en' },
+          ]},
+          { text: 'Aplique para 5 vagas remotas júnior que peçam React + Node/TypeScript', type: 'exercise' },
+          { text: 'Prepare resposta para "Tell me about yourself" (1–2 min em inglês)', type: 'english' },
+          { text: 'Faça uma mock interview gravando a si mesmo respondendo perguntas comuns', type: 'exercise', links: [
+            { label: 'Perguntas comuns EN', url: 'https://www.techinterviewhandbook.org/behavioral-interview/', lang: 'en' },
+          ]},
+        ],
+        tip: '<strong>Quantidade com qualidade:</strong> aplique onde tem 70%+ dos requisitos. Cover letter personalizada > candidatura em massa.',
+      },
+    ]
+  }
+];
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'devtrail_v2';
+let state = {};
+function loadState() { try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { state = {}; } }
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function taskKey(phaseId, wi, ti) { return `${phaseId}_w${wi}_t${ti}`; }
+function isTaskDone(phaseId, wi, ti) { return !!state[taskKey(phaseId, wi, ti)]; }
+function toggleTask(phaseId, wi, ti) { const k = taskKey(phaseId, wi, ti); state[k] = !state[k]; saveState(); }
+
+// ─── LINK RENDERER ──────────────────────────────────────────────────────────
+function renderLinks(links) {
+  if (!links || !links.length) return '';
+  const html = links.map(l => {
+    let cls = 'task-link';
+    let flag = '';
+    if (l.lang === 'pt') { cls += ' pt'; flag = '🇧🇷 '; }
+    else if (l.lang === 'en') { cls += ' en'; flag = '🇺🇸 '; }
+    else if (l.lang === 'vid') { cls += ' vid'; flag = '▶ '; }
+    else if (l.lang === 'tool') { cls += ' exercise'; flag = '⚙ '; }
+    return `<a href="${l.url}" target="_blank" rel="noopener" class="${cls}" onclick="event.stopPropagation()">${flag}${l.label}</a>`;
+  }).join('');
+  return `<div class="task-links">${html}</div>`;
+}
+
+// ─── TRAIL RENDER ────────────────────────────────────────────────────────────
+function renderPhases() {
+  const container = document.getElementById('phases-container');
+  container.innerHTML = phases.map((phase, pi) => {
+    const totalTasks = phase.weeks.reduce((a, w) => a + w.tasks.length, 0);
+    const doneTasks = phase.weeks.reduce((a, w, wi) => a + w.tasks.filter((_, ti) => isTaskDone(phase.id, wi, ti)).length, 0);
+    return `
+    <div class="phase-section phase${pi+1}" id="${phase.id}" style="animation:fadeUp 0.5s ease ${0.05*pi}s both">
+      <div class="phase-header" onclick="togglePhase('${phase.id}')">
+        <div class="phase-num-badge ${phase.color}">${String(pi+1).padStart(2,'0')}</div>
+        <div class="phase-header-text">
+          <div class="phase-title">${phase.title}</div>
+          <div class="phase-meta">${phase.duration}</div>
+        </div>
+        <div class="phase-progress-text" id="ppt-${phase.id}">${doneTasks}/${totalTasks}</div>
+        <div class="phase-toggle">▾</div>
+      </div>
+      <div class="phase-body" style="max-height:20000px">
+        ${phase.weeks.map((week, wi) => renderWeek(phase, pi, week, wi)).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderWeek(phase, pi, week, wi) {
+  const doneTasks = week.tasks.filter((_, ti) => isTaskDone(phase.id, wi, ti)).length;
+  const allDone = doneTasks === week.tasks.length;
+  return `
+  <div class="week-block ${allDone ? 'all-done' : ''}" id="week-${phase.id}-${wi}">
+    <div class="week-header" onclick="toggleWeek('${phase.id}', ${wi})">
+      <div class="week-label">semana ${wi+1}</div>
+      <div class="week-title">${week.title}</div>
+      <div class="week-check-count" id="wcc-${phase.id}-${wi}">${doneTasks}/${week.tasks.length}</div>
+      <div class="week-chevron">▾</div>
+    </div>
+    <div class="week-content">
+      <div class="task-list" id="tl-${phase.id}-${wi}">
+        ${week.tasks.map((task, ti) => renderTask(phase, wi, task, ti)).join('')}
+      </div>
+      ${week.challenge ? `<div class="challenge-box"><div class="challenge-box-title">⚡ ${week.challenge.title}</div><p>${week.challenge.text}</p></div>` : ''}
+      ${week.tip ? `<div class="tip-box">💡 ${week.tip}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderTask(phase, wi, task, ti) {
+  const done = isTaskDone(phase.id, wi, ti);
+  const types = { learn:'Aprender', exercise:'Exercício', challenge:'Desafio', project:'Projeto', english:'Inglês' };
+  return `
+  <div class="task-item ${done ? 'done' : ''}" onclick="handleTaskClick('${phase.id}', ${wi}, ${ti})">
+    <div class="task-checkbox"><span class="task-check-icon">✓</span></div>
+    <div class="task-body">
+      <div class="task-text">${task.text}</div>
+      ${renderLinks(task.links)}
+    </div>
+    <div class="task-type type-${task.type}">${types[task.type]}</div>
+  </div>`;
+}
+
+// ─── RESOURCES RENDER ───────────────────────────────────────────────────────
+let activeFilter = 'all';
+function renderResources(filter) {
+  activeFilter = filter;
+  const container = document.getElementById('resources-container');
+  const grouped = {};
+  resources.forEach(r => {
+    if (filter !== 'all') {
+      const isPtFilter = filter === 'pt';
+      const isEnFilter = filter === 'en';
+      if (isPtFilter && !r.badges.includes('pt')) return;
+      if (isEnFilter && !r.badges.includes('en')) return;
+      if (!isPtFilter && !isEnFilter && !r.tags.includes(filter)) return;
+    }
+    if (!grouped[r.phase]) grouped[r.phase] = [];
+    grouped[r.phase].push(r);
+  });
+
+  const badgeMap = { pt:'badge-pt', en:'badge-en', free:'badge-free', video:'badge-video', doc:'badge-doc', interactive:'badge-interactive' };
+  const badgeLabel = { pt:'🇧🇷 PT', en:'🇺🇸 EN', free:'Grátis', video:'Vídeo', doc:'Doc', interactive:'Interativo' };
+
+  if (!Object.keys(grouped).length) {
+    container.innerHTML = `<p style="color:var(--muted2);font-size:12px;">Nenhum recurso para este filtro.</p>`;
+    return;
+  }
+
+  container.innerHTML = Object.entries(grouped).map(([phase, items]) => `
+    <div class="res-category">
+      <div class="res-category-title">${phase}</div>
+      <div class="res-grid">
+        ${items.map(r => `
+          <a href="${r.url}" target="_blank" rel="noopener" class="res-card">
+            <div class="res-card-top">
+              <div class="res-card-title">${r.title}</div>
+              <div class="res-card-badges">
+                ${r.badges.map(b => `<span class="res-badge ${badgeMap[b]||''}">${badgeLabel[b]||b}</span>`).join('')}
+              </div>
+            </div>
+            <div class="res-card-desc">${r.desc}</div>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterRes(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderResources(tag);
+}
+
+// ─── INTERACTIONS ────────────────────────────────────────────────────────────
+function handleTaskClick(phaseId, wi, ti) {
+  toggleTask(phaseId, wi, ti);
+  const phase = phases.find(p => p.id === phaseId);
+  const week = phase.weeks[wi];
+  const tl = document.getElementById(`tl-${phaseId}-${wi}`);
+  if (tl) tl.innerHTML = week.tasks.map((t, i) => renderTask(phase, wi, t, i)).join('');
+  const done = week.tasks.filter((_, i) => isTaskDone(phaseId, wi, i)).length;
+  const wcc = document.getElementById(`wcc-${phaseId}-${wi}`);
+  if (wcc) wcc.textContent = `${done}/${week.tasks.length}`;
+  const wb = document.getElementById(`week-${phaseId}-${wi}`);
+  if (wb) { wb.classList.toggle('all-done', done === week.tasks.length); }
+  updateProgress();
+  updatePhaseCount(phaseId);
+}
+
+function toggleWeek(phaseId, wi) {
+  document.getElementById(`week-${phaseId}-${wi}`)?.classList.toggle('collapsed');
+}
+function togglePhase(phaseId) {
+  document.getElementById(phaseId)?.classList.toggle('collapsed');
+}
+function scrollToPhase(phaseId) {
+  switchView('trail');
+  setTimeout(() => document.getElementById(phaseId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+function updatePhaseCount(phaseId) {
+  const phase = phases.find(p => p.id === phaseId);
+  const total = phase.weeks.reduce((a, w) => a + w.tasks.length, 0);
+  const done = phase.weeks.reduce((a, w, wi) => a + w.tasks.filter((_, ti) => isTaskDone(phaseId, wi, ti)).length, 0);
+  const el = document.getElementById(`ppt-${phaseId}`);
+  if (el) el.textContent = `${done}/${total}`;
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  phases.forEach(p => p.weeks.forEach((w, wi) => w.tasks.forEach((_, ti) => {
+    total++;
+    if (isTaskDone(p.id, wi, ti)) done++;
+  })));
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('global-pct').textContent = pct + '%';
+  document.getElementById('global-bar').style.width = pct + '%';
+  phases.forEach(p => {
+    const pTotal = p.weeks.reduce((a, w) => a + w.tasks.length, 0);
+    const pDone = p.weeks.reduce((a, w, wi) => a + w.tasks.filter((_, ti) => isTaskDone(p.id, wi, ti)).length, 0);
+    const nav = document.getElementById(`nav-${p.id}`);
+    if (nav) { nav.classList.remove('done','active'); if (pDone === pTotal) nav.classList.add('done'); }
+  });
+}
+
+function switchView(view) {
+  document.getElementById('trail-view').classList.toggle('visible', view === 'trail');
+  document.getElementById('resources-view').classList.toggle('visible', view === 'resources');
+  document.querySelectorAll('.view-tab').forEach((t, i) => t.classList.toggle('active', (i === 0) === (view === 'trail')));
+  document.querySelectorAll('.sidebar-tab').forEach((t, i) => t.classList.toggle('active', (i === 0) === (view === 'trail')));
+}
+
+// ─── SIDEBAR ────────────────────────────────────────────────────────────────
+function renderSidebar() {
+  document.getElementById('sidebar-nav').innerHTML = phases.map(p => `
+    <div class="nav-phase" id="nav-${p.id}" onclick="scrollToPhase('${p.id}')">
+      <div class="nav-dot"></div>
+      <div class="nav-phase-name">${p.title}</div>
+      <div class="nav-phase-num">${p.duration}</div>
+    </div>
+  `).join('');
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+loadState();
+renderSidebar();
+renderPhases();
+renderResources('all');
+updateProgress();
+</script>
+</body>
+</html>
